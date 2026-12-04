@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mateo Cafferata | AI Verification, Agent Security &amp; Systems Advisory (USA &amp; Argentina)</title>
+<meta name="description" content="Independent AI verification, agent security red-teaming, deterministic MCP guardrails, TensorRT inference optimization, and VC technical due diligence across USA and Argentina." />
+<meta property="og:title" content="Mateo Cafferata | AI Verification, Agent Security &amp; Systems Advisory" />
+<meta property="og:description" content="Fixed-scope AI verification audits, adversarial agent red-teaming, deterministic MCP guardrails, GPU/TensorRT inference optimization, and 7 open-source clean-room reference implementations." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mateo627.github.io/" />
+<style>
+  :root {
+    --bg: #0a0f17;
+    --surface: #111926;
+    --surface-2: #172234;
+    --border: #243247;
+    --text: #eaf0f8;
+    --muted: #98a7bd;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.12);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.12);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 36px 22px 72px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+  }
+  .brand { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .lang-switch { display: inline-flex; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 999px; }
+  .lang-btn {
+    border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--accent); color: #05201e; }
+  h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.025em; }
+  .lead { font-size: 16px; color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .pill {
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.accent { background: var(--accent-soft); border-color: rgba(45, 212, 191, 0.4); color: var(--accent); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 700; padding: 10px 16px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    text-decoration: none; transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #05201e; }
+  .btn.primary:hover { opacity: 0.92; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px; margin-bottom: 34px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .kpi .v { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .kpi .k { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  h2 { font-size: 19px; margin: 34px 0 14px; letter-spacing: -0.015em; }
+  .section-sub { font-size: 13.5px; color: var(--muted); margin: -8px 0 14px; }
+  .offers { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); padding: 16px 18px;
+  }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .card-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .card-tag { font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+  .card-body { font-size: 13.8px; color: var(--text); margin: 0 0 8px; }
+  .card-proof { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .repo-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 12px;
+  }
+  .repo-card {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 17px; color: var(--text); text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .repo-card:hover {
+    border-color: var(--accent); background: var(--surface-2); text-decoration: none;
+  }
+  .repo-card.research {
+    border-style: dashed; border-color: rgba(96, 165, 250, 0.45);
+  }
+  .repo-card.research:hover { border-color: var(--blue); }
+  .repo-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .repo-name {
+    font-family: "Cascadia Mono", Consolas, monospace; font-size: 13.5px; font-weight: 700;
+    color: var(--accent); word-break: break-word;
+  }
+  .repo-card.research .repo-name { color: var(--blue); }
+  .repo-badge {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .repo-card.research .repo-badge {
+    color: var(--blue); background: var(--blue-soft); border-color: rgba(96, 165, 250, 0.35);
+  }
+  .repo-desc { font-size: 13.2px; color: var(--muted); margin: 0; }
+  .repo-link { font-size: 12px; font-weight: 700; color: var(--text); opacity: 0.85; }
+  .repo-card:hover .repo-link { color: var(--accent); opacity: 1; }
+  .repo-card.research:hover .repo-link { color: var(--blue); }
+  code {
+    font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px;
+    background: var(--surface-2); color: #cbd5e1; padding: 1px 5px; border-radius: 4px;
+  }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .box h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--accent); }
+  .box ul { margin: 0; padding-left: 18px; font-size: 13.2px; color: var(--muted); }
+  .box li { margin-bottom: 5px; }
+  footer {
+    margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  [data-lang="es"] { display: none; }
+  body.es [data-lang="en"] { display: none; }
+  body.es [data-lang="es"] { display: block; }
+  body.es span[data-lang="es"], body.es a[data-lang="es"] { display: inline-flex; }
+  @media (max-width: 420px) {
+    .repo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Mateo Cafferata Pardina</div>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn active" id="btnEn" type="button" aria-pressed="true">USA (EN)</button>
+      <button class="lang-btn" id="btnEs" type="button" aria-pressed="false">Argentina (ES)</button>
+    </div>
+  </div>
+
+  <section data-lang="en">
+    <h1>AI Verification, Agent Security &amp; Systems Advisory</h1>
+    <p class="lead">Independent technical audits, adversarial red-teaming, deterministic MCP agent guardrails, GPU/TensorRT inference optimization, and ground-truth VC due diligence for frontier AI teams and regulated startups.</p>
+    <div class="pills">
+      <span class="pill accent">US Citizen (1099 / C2C / Advisory)</span>
+      <span class="pill">Cordoba &amp; Buenos Aires (UTC-3, Full US Overlap)</span>
+      <span class="pill">Immediate Start</span>
+      <span class="pill">Zero NDA Leaks</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:mateocafferata4@gmail.com?subject=AI%20Advisory%20%2F%20Audit%20Inquiry">Email: mateocafferata4@gmail.com</a>
+      <a class="btn" href="./Mateo-Cafferata-AI-Consulting-Brief-USA-EN.pdf" target="_blank" rel="noopener noreferrer">1-Page Brief (PDF)</a>
+      <a class="btn" href="https://github.com/mateo627" target="_blank" rel="noopener noreferrer">GitHub (mateo627)</a>
+      <a class="btn" href="https://www.linkedin.com/in/mateo-cafferata" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">43 / 43</div><div class="k">Automated mutation + meta-mutation proof matrix</div></div>
+      <div class="kpi"><div class="v">51 / 28</div><div class="k">Findings / vulns disclosed on AI agent orchestrator</div></div>
+      <div class="kpi"><div class="v">33.5 ms</div><div class="k">63 zero-LLM AST/SQL rules (0 false alarms / 1,648 files)</div></div>
+      <div class="kpi"><div class="v">225x - 723x</div><div class="k">Real-time TensorRT 11.1 W8A8 Whisper (46 ms / 10s)</div></div>
+    </div>
+
+    <h2>Five Fixed-Scope Advisory &amp; Audit Engagements (USA)</h2>
+    <div class="offers">
+      <div class="card">
+        <div class="card-head"><span class="card-title">1. AI Verification, Eval-Stack &amp; Anti-Goodharting Audit</span><span class="card-tag">1 to 2 Weeks</span></div>
+        <p class="card-body">Expose vacuous assertions, mock drift, reward hacking, and silent PII leaks across LLM eval suites and agent CI harnesses before production launch.</p>
+        <p class="card-proof">Proof: <code>180</code>-round cross-model audit found <code>45.2%</code> of surviving defects lived in vacuous tests/harnesses; runtime PII oracle caught <code>4/4</code> leaks vs <code>1/4</code> for regex.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">2. Deterministic AI Agent Harness, MCP Tooling &amp; Compliance Guardrails</span><span class="card-tag">1 to 3 Weeks</span></div>
+        <p class="card-body">Architect fail-closed agent control planes with zero-LLM AST/SQL gates, timing-safe HMAC-SHA256 human approvals, SHA-256 audit ledgers, and Linux kernel zero-egress sandboxes.</p>
+        <p class="card-proof">Proof: <code>43,974</code>-LOC MCP server (<code>28</code> stdio tools), Linux <code>unshare/setpriv</code> zero-egress runner, and bare-worktree parallel merge queue.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">3. AI Agent &amp; LLM Security Review / Adversarial Red-Teaming</span><span class="card-tag">1 to 2 Weeks</span></div>
+        <p class="card-body">Offensive security audit of agent orchestrators, MCP servers, prompt-injection boundaries, multi-tenant Postgres RLS/AWS IAM, SSRF/webhook crypto, and container isolation.</p>
+        <p class="card-proof">Proof: <code>51</code>-finding / <code>28</code>-vuln coordinated disclosure, <code>9</code>-repo security hardening sweep (<code>5,832</code> tests + live DB checks), PKCE least-privilege Gmail MCP bridge.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">4. GPU / TensorRT Inference &amp; Speech Latency Optimization Advisory</span><span class="card-tag">1 to 2 Weeks</span></div>
+        <p class="card-body">Profile FP8/INT8 quantization numerics ceilings, rebuild SmoothQuant TensorRT pipelines for ultra-low-latency voice/LLM serving, and eliminate off-heap runtime OOMs.</p>
+        <p class="card-proof">Proof: Native TensorRT 11.1 <code>W8A8</code> SmoothQuant Whisper (<code>19/19</code> numerics guards, <code>236/236</code> E2E), <code>135</code> Rust/GPU commits, Node 24 OOM cut from <code>53-89 GB</code> to <code>&lt;6 GB</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">5. Fractional AI Architecture, VC Technical Due Diligence &amp; Cloud Portability</span><span class="card-tag">Fixed / Retainer</span></div>
+        <p class="card-body">Executable codebase due diligence for seed/Series A investors and founders, plus zero-downtime PaaS lock-in exit roadmaps onto portable Postgres, S3, and durable worker stacks.</p>
+        <p class="card-proof">Proof: <code>269/269</code> live ticket-to-code audit exposing <code>10</code> S1 + <code>12</code> P0 bugs; 5-PR zero-downtime PaaS exit in 1 day onto Node 24, Fastify, PostgreSQL 18, S3, and Graphile Worker.</p>
+      </div>
+    </div>
+
+    <h2 id="open-source">Open-Source Clean-Room Reference Implementations</h2>
+    <p class="section-sub">Seven runnable, NDA-clean public repositories on <code>github.com/mateo627</code> backing the verification, security, and runtime patterns above.</p>
+    <div class="repo-grid">
+      <a class="repo-card" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deterministic-mcp-guardrails</span>
+            <span class="repo-badge">MCP / Guardrails</span>
+          </div>
+          <p class="repo-desc">Zero-LLM SQL/JS static rules, TCPA quiet-hours engine, HMAC-SHA256 PreToolUse gate, SHA-256 receipt ledger, and stdio MCP server.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">anti-goodhart-eval-verifier</span>
+            <span class="repo-badge">Verification / Evals</span>
+          </div>
+          <p class="repo-desc">AST vacuous-test scanner, automated mutation and meta-mutation engine, plus 6/6 vs 1/6 runtime canary PII oracle.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">cross-model-adversarial-review</span>
+            <span class="repo-badge">Security / Sandboxes</span>
+          </div>
+          <p class="repo-desc">SHA-pinned review bundles, cross-model separation-of-duties convergence gate, Linux zero-egress and Windows denybin sandboxes.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">differential-oracle-bench</span>
+            <span class="repo-badge">Differential Oracle</span>
+          </div>
+          <p class="repo-desc">50,000-case seeded synthetic differential oracle with counterexample shrinking and reproducible benchmark harness.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gmail-mcp-safe-bridge</span>
+            <span class="repo-badge">Zero-Dep OAuth2</span>
+          </div>
+          <p class="repo-desc">Zero-dependency Node.js stdio-to-HTTP Official Google Gmail MCP bridge with PKCE OAuth2 and <code>--mode=safe</code> blocking 11 outbound/destructive tools.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">claude-model-fallback-hooks</span>
+            <span class="repo-badge">Runtime Hooks</span>
+          </div>
+          <p class="repo-desc">Sub-second tail-read runtime hooks catching silent LLM overload downgrades in 512+ MB agent transcripts.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">node-mem-logger</span>
+            <span class="repo-badge">Windows / OOM</span>
+          </div>
+          <p class="repo-desc">Failure-modes-first headless Windows commit-memory daemon that caught an 88.6 GB Node 24 off-heap OOM bug.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
+      </a>
+      <a class="repo-card research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deepmind-from-agi-to-asi-brief</span>
+            <span class="repo-badge">Research Brief</span>
+          </div>
+          <p class="repo-desc">Forensic dissection of Google DeepMind <em>From AGI to ASI</em> (<code>arXiv:2606.12683v3</code>): v1-to-v3 diff, 6 structural blind spots, and 2027-2029 falsification tests.</p>
+        </div>
+        <span class="repo-link">Read brief on GitHub -&gt;</span>
+      </a>
+    </div>
+
+    <h2>How We Work</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>USA Commercial Terms</h3>
+        <ul>
+          <li>Dual US/EU citizen; direct US 1099, C2C, or advisory invoicing (no visa overhead).</li>
+          <li>Fixed-scope audits (1 to 2 weeks), milestone sprints (2 to 4 weeks), or monthly fractional retainer.</li>
+          <li>Full business-hour overlap with SF, NYC, Austin, and Boston (UTC-3).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Hard Operating Guarantees</h3>
+        <ul>
+          <li>Every audit finding ships with reproducible executable proof scripts.</li>
+          <li>Zero client NDA disclosures; all public receipts are clean-room or open labs.</li>
+          <li>Honest scope boundaries: focused on verification, security, architecture, and inference, never generic SWE body-shopping.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-lang="es">
+    <h1>Consultoria en Verificacion de IA, Seguridad de Agentes y Arquitectura</h1>
+    <p class="lead">Auditorias tecnicas de alcance fijo, red-teaming adversarial de agentes IA, guardrails deterministas MCP, optimizacion de inferencia GPU/TensorRT y due diligence tecnico para startups y fondos VC en Argentina y USA.</p>
+    <div class="pills">
+      <span class="pill accent">Cordoba / Buenos Aires / Remoto AR (Factura Local o Factura E USD)</span>
+      <span class="pill">Ciudadano US / EU (1099 / C2C)</span>
+      <span class="pill">Inicio Inmediato</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:mateocafferata4@gmail.com?subject=Consulta%20de%20Consultoria%20IA">Email: mateocafferata4@gmail.com</a>
+      <a class="btn" href="./Mateo-Cafferata-Consultoria-IA-Argentina-ES.pdf" target="_blank" rel="noopener noreferrer">Brief 1 Pagina (PDF)</a>
+      <a class="btn" href="https://github.com/mateo627" target="_blank" rel="noopener noreferrer">GitHub (mateo627)</a>
+      <a class="btn" href="https://www.linkedin.com/in/mateo-cafferata" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">43 / 43</div><div class="k">Matriz automatica de mutacion y meta-mutacion</div></div>
+      <div class="kpi"><div class="v">51 / 28</div><div class="k">Hallazgos / vulnerabilidades en orquestador de agentes IA</div></div>
+      <div class="kpi"><div class="v">33.5 ms</div><div class="k">63 reglas AST/SQL sin LLM (0 falsos positivos en 1,648 archivos)</div></div>
+      <div class="kpi"><div class="v">225x - 723x</div><div class="k">Whisper TensorRT 11.1 W8A8 tiempo real (46 ms / 10s)</div></div>
+    </div>
+
+    <h2>Cinco Servicios Productizados de Consultoria y Auditoria (Argentina y USA)</h2>
+    <div class="offers">
+      <div class="card">
+        <div class="card-head"><span class="card-title">1. Auditoria de Verificacion, Evaluaciones de IA y Anti-Goodharting</span><span class="card-tag">1 a 2 Semanas</span></div>
+        <p class="card-body">Detecto tests vacuos, deriva de mocks, fallas silenciosas y fugas de PII en pipelines de evaluacion de LLMs y harnesses de agentes antes de salir a produccion.</p>
+        <p class="card-proof">Evidencia: auditoria de <code>180</code> rondas multi-modelo (<code>45.2%</code> de defectos vivian en tests/harnesses vacuos); oraculo PII en ejecucion detecto <code>4/4</code> fugas vs <code>1/4</code> con regex.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">2. Arquitectura de Agentes IA Deterministas, MCP y Guardrails de Cumplimiento</span><span class="card-tag">1 a 3 Semanas</span></div>
+        <p class="card-body">Diseno controles fail-closed para agentes en fintech, salud y legal: reglas AST/SQL sin LLM, aprobaciones HMAC-SHA256, ledgers inmutables SHA-256 y sandboxes Linux sin red.</p>
+        <p class="card-proof">Evidencia: servidor MCP de <code>43,974</code> LOC (<code>28</code> herramientas), runner Linux <code>unshare/setpriv</code> sin egreso y cola paralela de convergencia en worktrees.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">3. Revision de Seguridad y Red-Teaming Adversarial de Agentes IA y LLMs</span><span class="card-tag">1 a 2 Semanas</span></div>
+        <p class="card-body">Auditoria ofensiva de orquestadores de agentes, servidores MCP, prompt injection, politicas RLS en PostgreSQL, AWS IAM, webhooks criptograficos y aislamiento de contenedores.</p>
+        <p class="card-proof">Evidencia: divulgacion coordinada de <code>51</code> hallazgos / <code>28</code> vulnerabilidades, endurecimiento de <code>9</code> repos productivos (<code>5,832</code> tests + DB real) y puente MCP PKCE seguro.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">4. Optimizacion GPU / TensorRT e Inferencia de Voz de Baja Latencia</span><span class="card-tag">1 a 2 Semanas</span></div>
+        <p class="card-body">Diagnostico limites numericos FP8/INT8, construyo pipelines TensorRT SmoothQuant para voz/audio y LLMs en tiempo real, y resuelvo fugas de memoria off-heap.</p>
+        <p class="card-proof">Evidencia: Whisper TensorRT 11.1 <code>W8A8</code> nativo (<code>19/19</code> guardas numericas, <code>236/236</code> E2E), <code>135</code> commits Rust/GPU y OOM Node 24 bajado de <code>53-89 GB</code> a <code>&lt;6 GB</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">5. Arquitectura IA Fraccional, Due Diligence Tecnico VC y Portabilidad Cloud</span><span class="card-tag">Fijo / Retainer</span></div>
+        <p class="card-body">Due diligence tecnico con scripts ejecutables sobre codigo real para fondos VC y founders, mas planes de salida sin downtime de PaaS propietarios hacia PostgreSQL, S3 y colas durables.</p>
+        <p class="card-proof">Evidencia: auditoria de <code>269/269</code> tickets exponiendo <code>10</code> fallas S1 y <code>12</code> P0 en vivo; migracion PaaS sin downtime en 1 dia (5 PRs) a Node 24, Fastify, PostgreSQL 18 y Graphile Worker.</p>
+      </div>
+    </div>
+
+    <h2 id="open-source-es">Repositorios Open Source Clean-Room</h2>
+    <p class="section-sub">Siete implementaciones de referencia publicas y ejecutables en <code>github.com/mateo627</code> (cero codigo propietario) que respaldan estos patrones de verificacion y seguridad.</p>
+    <div class="repo-grid">
+      <a class="repo-card" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deterministic-mcp-guardrails</span>
+            <span class="repo-badge">MCP / Guardrails</span>
+          </div>
+          <p class="repo-desc">Reglas estaticas SQL/JS sin LLM, motor de horarios TCPA, compuerta HMAC-SHA256 PreToolUse, ledger de recibos SHA-256 y servidor MCP stdio.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">anti-goodhart-eval-verifier</span>
+            <span class="repo-badge">Verificacion / Evals</span>
+          </div>
+          <p class="repo-desc">Escaner AST de tests vacuos, motor de mutacion y meta-mutacion, mas oraculo PII canario en ejecucion (6/6 vs 1/6 en regex).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">cross-model-adversarial-review</span>
+            <span class="repo-badge">Seguridad / Sandboxes</span>
+          </div>
+          <p class="repo-desc">Paquetes de revision fijados por SHA, compuerta de convergencia con separacion de roles entre modelos, sandboxes Linux sin egreso y denybin en Windows.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">differential-oracle-bench</span>
+            <span class="repo-badge">Oraculo Diferencial</span>
+          </div>
+          <p class="repo-desc">Oraculo diferencial sintetico determinista de 50,000 casos con reduccion automatica de contraejemplos y harness reproducible de benchmarks.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gmail-mcp-safe-bridge</span>
+            <span class="repo-badge">OAuth2 Sin Deps</span>
+          </div>
+          <p class="repo-desc">Puente Node.js sin dependencias stdio-a-HTTP para Gmail MCP oficial con OAuth2 PKCE y <code>--mode=safe</code> bloqueando 11 herramientas salientes/destructivas.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">claude-model-fallback-hooks</span>
+            <span class="repo-badge">Hooks en Runtime</span>
+          </div>
+          <p class="repo-desc">Hooks sub-segundo por lectura al final de archivo que detectan degradaciones silenciosas de modelo LLM en transcripciones de 512+ MB.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
+      </a>
+      <a class="repo-card" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">node-mem-logger</span>
+            <span class="repo-badge">Windows / OOM</span>
+          </div>
+          <p class="repo-desc">Demonio headless en Windows disenado failure-modes-first para telemetria de commit-memory que atrapo un OOM off-heap de 88.6 GB en Node 24.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
+      </a>
+      <a class="repo-card research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deepmind-from-agi-to-asi-brief</span>
+            <span class="repo-badge">Nota Tecnica</span>
+          </div>
+          <p class="repo-desc">Diseccion forense de <em>From AGI to ASI</em> de Google DeepMind (<code>arXiv:2606.12683v3</code>): diff v1 a v3, 6 puntos ciegos estructurales y tests de falsacion 2027-2029.</p>
+        </div>
+        <span class="repo-link">Leer analisis en GitHub -&gt;</span>
+      </a>
+    </div>
+
+    <h2>Modalidades de Trabajo (Argentina)</h2>
+    <div class="two-col">
+      <div class="box">
+        <h3>Esquema Comercial</h3>
+        <ul>
+          <li>Base en Cordoba (UTC-3), trabajo remoto o presencial en Cordoba y Buenos Aires.</li>
+          <li>Facturacion local en Argentina o Factura E de exportacion de servicios en USD.</li>
+          <li>Auditorias express (1 a 2 semanas), sprints por hitos o retainer fraccional para portfolios VC.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Garantias Tecnicas</h3>
+        <ul>
+          <li>Cada hallazgo de auditoria incluye scripts reproducibles de prueba.</li>
+          <li>Cero filtracion de NDAs de clientes previos; toda la evidencia publica es limpia y verificable.</li>
+          <li>Foco estricto en verificacion, seguridad, arquitectura e inferencia (no staff-augmentation SWE).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Mateo Cafferata Pardina · Cordoba, Argentina (UTC-3) · +54 9 351 209 1513</span>
+    <span>mateocafferata4@gmail.com</span>
+  </footer>
+</div>
+<script>
+  const btnEn = document.getElementById("btnEn");
+  const btnEs = document.getElementById("btnEs");
+  function setLang(lang, persist) {
+    const isEs = lang === "es";
+    document.body.classList.toggle("es", isEs);
+    document.documentElement.lang = isEs ? "es" : "en";
+    btnEn.classList.toggle("active", !isEs);
+    btnEs.classList.toggle("active", isEs);
+    btnEn.setAttribute("aria-pressed", String(!isEs));
+    btnEs.setAttribute("aria-pressed", String(isEs));
+    if (persist) {
+      try { window.localStorage.setItem("mc_lang", isEs ? "es" : "en"); } catch (_) {}
+    }
+  }
+  btnEn.addEventListener("click", () => setLang("en", true));
+  btnEs.addEventListener("click", () => setLang("es", true));
+  (function initLang() {
+    let chosen = null;
+    try {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q === "en" || q === "es") chosen = q;
+      else {
+        const saved = window.localStorage.getItem("mc_lang");
+        if (saved === "en" || saved === "es") chosen = saved;
+      }
+    } catch (_) {}
+    if (!chosen) {
+      chosen = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+    }
+    setLang(chosen, false);
+  })();
+</script>
+</body>
+</html>
