@@ -137,6 +137,14 @@
   .box h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--accent); }
   .box ul { margin: 0; padding-left: 18px; font-size: 13.2px; color: var(--muted); }
   .box li { margin-bottom: 5px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+  .filter-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .repo-card.hidden { display: none; }
   footer {
     margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--border);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
@@ -213,88 +221,316 @@
       </div>
     </div>
 
-    <h2 id="open-source">Open-Source Clean-Room Reference Implementations</h2>
-    <p class="section-sub">Seven runnable, NDA-clean public repositories on <code>github.com/mateo627</code> backing the verification, security, and runtime patterns above.</p>
-    <div class="repo-grid">
-      <a class="repo-card" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+    <h2 id="open-source">Open-Source Clean-Room Portfolio (29 Repositories + Research Brief)</h2>
+    <p class="section-sub">Twenty-nine standalone, zero-NDA public repositories on <code>github.com/mateo627</code> covering Applied AI Research Benchmarks, Agent Security, PostgreSQL Reliability, Git Plumbing, and Runtime Tooling.</p>
+    <div class="filter-row" data-filter-group="en" role="group" aria-label="Filter repositories">
+      <button class="filter-btn active" type="button" data-filter="all">All (30)</button>
+      <button class="filter-btn" type="button" data-filter="research">AI Research &amp; Papers (4)</button>
+      <button class="filter-btn" type="button" data-filter="security">Agent Security &amp; Evals (7)</button>
+      <button class="filter-btn" type="button" data-filter="postgres">PostgreSQL &amp; DB (6)</button>
+      <button class="filter-btn" type="button" data-filter="infra">Git &amp; Infra (9)</button>
+      <button class="filter-btn" type="button" data-filter="tooling">Runtime Tooling (4)</button>
+    </div>
+    <div class="repo-grid" data-repo-grid="en">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/coding-agent-reliability-bench" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">deterministic-mcp-guardrails</span>
-            <span class="repo-badge">MCP / Guardrails</span>
+            <span class="repo-name">coding-agent-reliability-bench</span>
+            <span class="repo-badge">AI Research / Paper</span>
           </div>
-          <p class="repo-desc">Zero-LLM SQL/JS static rules, TCPA quiet-hours engine, HMAC-SHA256 PreToolUse gate, SHA-256 receipt ledger, and stdio MCP server.</p>
+          <p class="repo-desc">12 deterministic coding tasks, mutation-verified graders, Pass@k, Wilson 95% CIs, paired McNemar tests, and technical paper (PAPER.md).</p>
         </div>
-        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+        <span class="repo-link">github.com/mateo627/coding-agent-reliability-bench -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/agent-failure-recovery-bench" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">anti-goodhart-eval-verifier</span>
-            <span class="repo-badge">Verification / Evals</span>
+            <span class="repo-name">agent-failure-recovery-bench</span>
+            <span class="repo-badge">AI Research / Paper</span>
           </div>
-          <p class="repo-desc">AST vacuous-test scanner, automated mutation and meta-mutation engine, plus 6/6 vs 1/6 runtime canary PII oracle.</p>
+          <p class="repo-desc">24 fault-injected tool-execution scenarios across 6 failure classes measuring crash recovery, idempotency, and zero duplicate actions + PAPER.md.</p>
         </div>
-        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+        <span class="repo-link">github.com/mateo627/agent-failure-recovery-bench -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/ai-engineering-telemetry-study" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">cross-model-adversarial-review</span>
-            <span class="repo-badge">Security / Sandboxes</span>
+            <span class="repo-name">ai-engineering-telemetry-study</span>
+            <span class="repo-badge">Empirical Study / Paper</span>
           </div>
-          <p class="repo-desc">SHA-pinned review bundles, cross-model separation-of-duties convergence gate, Linux zero-egress and Windows denybin sandboxes.</p>
+          <p class="repo-desc">Seeded 300-task empirical study across 3 workflow regimes with Mann-Whitney U, bootstrap 95% CIs, rework sensitivity, and PAPER.md.</p>
         </div>
-        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+        <span class="repo-link">github.com/mateo627/ai-engineering-telemetry-study -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">differential-oracle-bench</span>
-            <span class="repo-badge">Differential Oracle</span>
-          </div>
-          <p class="repo-desc">50,000-case seeded synthetic differential oracle with counterexample shrinking and reproducible benchmark harness.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">gmail-mcp-safe-bridge</span>
-            <span class="repo-badge">Zero-Dep OAuth2</span>
-          </div>
-          <p class="repo-desc">Zero-dependency Node.js stdio-to-HTTP Official Google Gmail MCP bridge with PKCE OAuth2 and <code>--mode=safe</code> blocking 11 outbound/destructive tools.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">claude-model-fallback-hooks</span>
-            <span class="repo-badge">Runtime Hooks</span>
-          </div>
-          <p class="repo-desc">Sub-second tail-read runtime hooks catching silent LLM overload downgrades in 512+ MB agent transcripts.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">node-mem-logger</span>
-            <span class="repo-badge">Windows / OOM</span>
-          </div>
-          <p class="repo-desc">Failure-modes-first headless Windows commit-memory daemon that caught an 88.6 GB Node 24 off-heap OOM bug.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
-      </a>
-      <a class="repo-card research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
             <span class="repo-name">deepmind-from-agi-to-asi-brief</span>
             <span class="repo-badge">Research Brief</span>
           </div>
-          <p class="repo-desc">Forensic dissection of Google DeepMind <em>From AGI to ASI</em> (<code>arXiv:2606.12683v3</code>): v1-to-v3 diff, 6 structural blind spots, and 2027-2029 falsification tests.</p>
+          <p class="repo-desc">Forensic dissection of Google DeepMind From AGI to ASI (arXiv:2606.12683v3): v1-to-v3 diff, 6 structural blind spots, and 2027-2029 falsification tests.</p>
         </div>
         <span class="repo-link">Read brief on GitHub -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/agent-taint-gate" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-taint-gate</span>
+            <span class="repo-badge">Taint Tracking</span>
+          </div>
+          <p class="repo-desc">Per-turn monotonic taint tracker and argument-aware committing-sink gate blocking indirect prompt injection (36 attacks: 100% -&gt; 0% gated, 26/26 mutants).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-taint-gate -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deterministic-mcp-guardrails</span>
+            <span class="repo-badge">MCP / Guardrails</span>
+          </div>
+          <p class="repo-desc">Zero-LLM SQL/JS static rules, TCPA quiet-hours DST engine, HMAC-SHA256 replay-protected PreToolUse gate, SHA-256 ledger, and stdio MCP server.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">anti-goodhart-eval-verifier</span>
+            <span class="repo-badge">Verification / Evals</span>
+          </div>
+          <p class="repo-desc">AST vacuous-test scanner, automated mutation + meta-mutation engine (27/27 -&gt; 0/27 collapse proof), and 6/6 vs 1/6 runtime canary PII oracle.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">cross-model-adversarial-review</span>
+            <span class="repo-badge">Review / Sandboxes</span>
+          </div>
+          <p class="repo-desc">SHA-pinned review bundles, cross-model family separation convergence gate, Linux zero-egress (unshare/setpriv) and Windows denybin sandboxes.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/ssrf-pinned-fetch" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">ssrf-pinned-fetch</span>
+            <span class="repo-badge">SSRF / DNS Pinning</span>
+          </div>
+          <p class="repo-desc">128-bit BigInt RFC 6890 CIDR matcher (40 special ranges) + per-hop pinned DNS killing DNS-rebinding TOCTOU (451 vectors, 100k checks, 83/83 mutants).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/ssrf-pinned-fetch -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/agent-host-audit-kit" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-host-audit-kit</span>
+            <span class="repo-badge">Threat Model / Privacy</span>
+          </div>
+          <p class="repo-desc">7-surface STRIDE + OWASP LLM Top 10 audit kit, toy vulnerable host (7/7 recall), and dual-parser synthetic telemetry linkability analyzer.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-host-audit-kit -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/tripwire-ci-baseline" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">tripwire-ci-baseline</span>
+            <span class="repo-badge">Supply-Chain CI</span>
+          </div>
+          <p class="repo-desc">Reusable GitHub Actions hardening gate catching gitignored tracked actions, merge-commit secrets, -dev binary spoofs, and prod test seams (8/8 attacks).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/tripwire-ci-baseline -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/scanl-ts" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">scanl-ts</span>
+            <span class="repo-badge">PostgreSQL Lexer</span>
+          </div>
+          <p class="repo-desc">Single-pass linear (/y) PostgreSQL SQL lexer, splitter, literal decoder (E&#x27;&#x27;, U&amp;, $tag$), and fail-closed DO analyzer modeled on scan.l (83 tests, 36 mutants).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/scanl-ts -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-held-client-guard" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-held-client-guard</span>
+            <span class="repo-badge">Postgres Reliability</span>
+          </div>
+          <p class="repo-desc">Guards checked-out node-postgres clients against unhandled error crashes on backend loss + lock-loss-safe advisory-lock migrator (10k kills, 0 exits).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-held-client-guard -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-lockstep" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-lockstep</span>
+            <span class="repo-badge">MVCC / Race Tests</span>
+          </div>
+          <p class="repo-desc">Deterministic lock-step concurrency &amp; isolation harness (RC, RR, SERIALIZABLE) synchronized on lock-wait barriers with zero sleeps (180k runs, 0 flakes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-lockstep -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/authz-under-lock" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">authz-under-lock</span>
+            <span class="repo-badge">AuthZ TOCTOU</span>
+          </div>
+          <p class="repo-desc">Re-verifies live caller permissions inside transactions under row locks; exhaustive 3-way race explorer proves 0 violations vs 1,709 naive leaks.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/authz-under-lock -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-grant-lint" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-grant-lint</span>
+            <span class="repo-badge">RLS / SARIF Linter</span>
+          </div>
+          <p class="repo-desc">Static PostgreSQL migration RLS, GRANT, security_invoker, and SECURITY DEFINER search_path linter emitting SARIF 2.1.0 (247 tests, 80/80 mutants).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-grant-lint -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-history-replay" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-history-replay</span>
+            <span class="repo-badge">Migration Replay</span>
+          </div>
+          <p class="repo-desc">Replays CREATE, ALTER FUNCTION ... SET, and DROP across ordered migration folders with fail-closed DO/EXECUTE refusal reporting (88 tests, 72 mutants).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-history-replay -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/mergetree-queue" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">mergetree-queue</span>
+            <span class="repo-badge">Git Merge Queue</span>
+          </div>
+          <p class="repo-desc">Read-only isolated bare-repo git merge-tree --stdin -z conflict planner, O(changed) landing attestor, and casref atomic CAS store (0 bytes written to source).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/mergetree-queue -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/oidcache" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">oidcache</span>
+            <span class="repo-badge">Blob-OID Cache</span>
+          </div>
+          <p class="repo-desc">Two-tier (LRU RAM + atomic 0o600 disk) Git blob-OID linter cache scanning historical commits via git ls-tree with zero checkouts (650 -&gt; 45 -&gt; 0 calls).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/oidcache -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/gitbatch" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gitbatch</span>
+            <span class="repo-badge">Git Plumbing</span>
+          </div>
+          <p class="repo-desc">Persistent two-way git cat-file --batch pipeline + SHA-1/SHA-256 commit/tree parser + O(1)-spawn changelog-turbo gatherer (1 vs 26 spawns, 4k fuzz cases).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gitbatch -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">differential-oracle-bench</span>
+            <span class="repo-badge">Differential Oracle</span>
+          </div>
+          <p class="repo-desc">60,000-case seeded synthetic differential oracle with counterexample shrinking and SHA-256-sealed reproducible benchmark harness (4.2x / 3.7x speedup).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/warmslot" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">warmslot</span>
+            <span class="repo-badge">Test Stack Snapshots</span>
+          </div>
+          <p class="repo-desc">Warm test-stack snapshotter with per-file SHA-256 manifest verification and parallel N-slot atomic lease manager (50 cycles, 32-worker crash race).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/warmslot -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/seapack" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">seapack</span>
+            <span class="repo-badge">Single-Binary SEA</span>
+          </div>
+          <p class="repo-desc">Reproducible single-binary app bundle builder + multi-process supervisor with SHA-256 verified extraction, port refusal, and zero-orphan shutdown.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/seapack -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/graphile-lifecycle" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">graphile-lifecycle</span>
+            <span class="repo-badge">Job Queue Lifecycle</span>
+          </div>
+          <p class="repo-desc">Bounded graceful shutdown, 16-worker exactly-once interrupted-run reaper, schema-install refusal, and 2,000-case error-sanitization fuzz guard.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/graphile-lifecycle -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/sqs-safe-redrive" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">sqs-safe-redrive</span>
+            <span class="repo-badge">SQS DLQ Redrive</span>
+          </div>
+          <p class="repo-desc">Bounded SQS DLQ safe redrive with per-call AbortSignal deadlines, dry-run visibility restoration in finally, and 5,000-message fault-injection harness.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/sqs-safe-redrive -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/pdf-proof" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pdf-proof</span>
+            <span class="repo-badge">PDF Invariant Gate</span>
+          </div>
+          <p class="repo-desc">12-invariant PDF publication verifier + pure-Python tagged PDF builder with 12-for-12 targeted mutation matrix and Playwright/veraPDF hooks.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pdf-proof -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/agent-harness-doctor" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-harness-doctor</span>
+            <span class="repo-badge">Cross-OS Doctor</span>
+          </div>
+          <p class="repo-desc">Cross-OS (Win/macOS/Linux) multi-agent rules/skills installer and doctor --json --fix with atomic swap/rollback, inode-verified locking, and symlink refusal.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-harness-doctor -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gmail-mcp-safe-bridge</span>
+            <span class="repo-badge">OAuth2 MCP Bridge</span>
+          </div>
+          <p class="repo-desc">Zero-dependency Node.js stdio-to-HTTP Official Google Gmail MCP bridge with PKCE OAuth2 and --mode=safe blocking 11 outbound/destructive tools.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">claude-model-fallback-hooks</span>
+            <span class="repo-badge">Runtime Hooks</span>
+          </div>
+          <p class="repo-desc">Sub-second tail-read runtime hooks catching silent LLM overload downgrades in 512+ MB agent transcripts (23/23 E2E).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">node-mem-logger</span>
+            <span class="repo-badge">Windows / OOM</span>
+          </div>
+          <p class="repo-desc">Failure-modes-first headless Windows commit-memory daemon (13 documented failure modes) that caught an 88.6 GB Node 24 off-heap OOM bug.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
       </a>
     </div>
 
@@ -370,88 +606,316 @@
       </div>
     </div>
 
-    <h2 id="open-source-es">Repositorios Open Source Clean-Room</h2>
-    <p class="section-sub">Siete implementaciones de referencia publicas y ejecutables en <code>github.com/mateo627</code> (cero codigo propietario) que respaldan estos patrones de verificacion y seguridad.</p>
-    <div class="repo-grid">
-      <a class="repo-card" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+    <h2 id="open-source-es">Portafolio Open Source Clean-Room (29 Repositorios + Nota Tecnica)</h2>
+    <p class="section-sub">Veintinueve repositorios publicos ejecutables en <code>github.com/mateo627</code> (cero codigo propietario) que cubren Benchmarks de Investigacion IA, Seguridad de Agentes, PostgreSQL, Git Plumbing y Herramientas en Runtime.</p>
+    <div class="filter-row" data-filter-group="es" role="group" aria-label="Filtrar repositorios">
+      <button class="filter-btn active" type="button" data-filter="all">Todos (30)</button>
+      <button class="filter-btn" type="button" data-filter="research">Investigacion IA y Papers (4)</button>
+      <button class="filter-btn" type="button" data-filter="security">Seguridad y Evals (7)</button>
+      <button class="filter-btn" type="button" data-filter="postgres">PostgreSQL y DB (6)</button>
+      <button class="filter-btn" type="button" data-filter="infra">Git e Infra (9)</button>
+      <button class="filter-btn" type="button" data-filter="tooling">Herramientas Runtime (4)</button>
+    </div>
+    <div class="repo-grid" data-repo-grid="es">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/coding-agent-reliability-bench" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">deterministic-mcp-guardrails</span>
-            <span class="repo-badge">MCP / Guardrails</span>
+            <span class="repo-name">coding-agent-reliability-bench</span>
+            <span class="repo-badge">Investigacion / Paper</span>
           </div>
-          <p class="repo-desc">Reglas estaticas SQL/JS sin LLM, motor de horarios TCPA, compuerta HMAC-SHA256 PreToolUse, ledger de recibos SHA-256 y servidor MCP stdio.</p>
+          <p class="repo-desc">12 tareas de codigo deterministas, graders con mutacion, Pass@k, IC Wilson 95%, tests pareados de McNemar y paper tecnico (PAPER.md).</p>
         </div>
-        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+        <span class="repo-link">github.com/mateo627/coding-agent-reliability-bench -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/agent-failure-recovery-bench" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">anti-goodhart-eval-verifier</span>
-            <span class="repo-badge">Verificacion / Evals</span>
+            <span class="repo-name">agent-failure-recovery-bench</span>
+            <span class="repo-badge">Investigacion / Paper</span>
           </div>
-          <p class="repo-desc">Escaner AST de tests vacuos, motor de mutacion y meta-mutacion, mas oraculo PII canario en ejecucion (6/6 vs 1/6 en regex).</p>
+          <p class="repo-desc">24 escenarios con fallas inyectadas en 6 clases midiendo recuperacion ante crashes, idempotencia y cero acciones duplicadas + PAPER.md.</p>
         </div>
-        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+        <span class="repo-link">github.com/mateo627/agent-failure-recovery-bench -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/ai-engineering-telemetry-study" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
-            <span class="repo-name">cross-model-adversarial-review</span>
-            <span class="repo-badge">Seguridad / Sandboxes</span>
+            <span class="repo-name">ai-engineering-telemetry-study</span>
+            <span class="repo-badge">Estudio Empirico / Paper</span>
           </div>
-          <p class="repo-desc">Paquetes de revision fijados por SHA, compuerta de convergencia con separacion de roles entre modelos, sandboxes Linux sin egreso y denybin en Windows.</p>
+          <p class="repo-desc">Estudio empirico reproducible de 300 tareas en 3 regimenes con Mann-Whitney U, bootstrap IC 95%, sensibilidad de retrabajo y PAPER.md.</p>
         </div>
-        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+        <span class="repo-link">github.com/mateo627/ai-engineering-telemetry-study -&gt;</span>
       </a>
-      <a class="repo-card" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">differential-oracle-bench</span>
-            <span class="repo-badge">Oraculo Diferencial</span>
-          </div>
-          <p class="repo-desc">Oraculo diferencial sintetico determinista de 50,000 casos con reduccion automatica de contraejemplos y harness reproducible de benchmarks.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">gmail-mcp-safe-bridge</span>
-            <span class="repo-badge">OAuth2 Sin Deps</span>
-          </div>
-          <p class="repo-desc">Puente Node.js sin dependencias stdio-a-HTTP para Gmail MCP oficial con OAuth2 PKCE y <code>--mode=safe</code> bloqueando 11 herramientas salientes/destructivas.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">claude-model-fallback-hooks</span>
-            <span class="repo-badge">Hooks en Runtime</span>
-          </div>
-          <p class="repo-desc">Hooks sub-segundo por lectura al final de archivo que detectan degradaciones silenciosas de modelo LLM en transcripciones de 512+ MB.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
-      </a>
-      <a class="repo-card" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
-        <div>
-          <div class="repo-head">
-            <span class="repo-name">node-mem-logger</span>
-            <span class="repo-badge">Windows / OOM</span>
-          </div>
-          <p class="repo-desc">Demonio headless en Windows disenado failure-modes-first para telemetria de commit-memory que atrapo un OOM off-heap de 88.6 GB en Node 24.</p>
-        </div>
-        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
-      </a>
-      <a class="repo-card research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
+      <a class="repo-card research" data-cat="research" href="https://github.com/mateo627/mateo627/blob/main/research/deepmind-from-agi-to-asi-2606-12683v3-brief.md" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="repo-head">
             <span class="repo-name">deepmind-from-agi-to-asi-brief</span>
             <span class="repo-badge">Nota Tecnica</span>
           </div>
-          <p class="repo-desc">Diseccion forense de <em>From AGI to ASI</em> de Google DeepMind (<code>arXiv:2606.12683v3</code>): diff v1 a v3, 6 puntos ciegos estructurales y tests de falsacion 2027-2029.</p>
+          <p class="repo-desc">Diseccion forense de From AGI to ASI de Google DeepMind (arXiv:2606.12683v3): diff v1 a v3, 6 puntos ciegos estructurales y tests de falsacion 2027-2029.</p>
         </div>
         <span class="repo-link">Leer analisis en GitHub -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/agent-taint-gate" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-taint-gate</span>
+            <span class="repo-badge">Taint Tracking</span>
+          </div>
+          <p class="repo-desc">Taint tracking monotonico por turno y compuerta argument-aware que bloquea prompt injection indirecto (36 ataques: 100% -&gt; 0%, 26/26 mutantes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-taint-gate -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/deterministic-mcp-guardrails" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">deterministic-mcp-guardrails</span>
+            <span class="repo-badge">MCP / Guardrails</span>
+          </div>
+          <p class="repo-desc">Reglas estaticas SQL/JS sin LLM, motor TCPA con DST, compuerta HMAC-SHA256 PreToolUse, ledger SHA-256 y servidor MCP stdio.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/deterministic-mcp-guardrails -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/anti-goodhart-eval-verifier" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">anti-goodhart-eval-verifier</span>
+            <span class="repo-badge">Verificacion / Evals</span>
+          </div>
+          <p class="repo-desc">Escaner AST de tests vacuos, motor de mutacion y meta-mutacion (27/27 -&gt; 0/27) y oraculo PII canario en runtime (6/6 vs 1/6 regex).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/anti-goodhart-eval-verifier -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/cross-model-adversarial-review" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">cross-model-adversarial-review</span>
+            <span class="repo-badge">Revision / Sandboxes</span>
+          </div>
+          <p class="repo-desc">Bundles de revision fijados por SHA, gate de convergencia multi-modelo, sandboxes Linux sin egreso (unshare/setpriv) y denybin Windows.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/cross-model-adversarial-review -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/ssrf-pinned-fetch" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">ssrf-pinned-fetch</span>
+            <span class="repo-badge">SSRF / DNS Pineado</span>
+          </div>
+          <p class="repo-desc">Matcher CIDR IPv4/IPv6 BigInt de 128 bits (40 rangos RFC 6890) + DNS pineado por salto anti-rebinding (451 vectores, 100k checks, 83/83 mutantes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/ssrf-pinned-fetch -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/agent-host-audit-kit" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-host-audit-kit</span>
+            <span class="repo-badge">Threat Model / Privacidad</span>
+          </div>
+          <p class="repo-desc">Kit de auditoria STRIDE + OWASP LLM en 7 superficies, host vulnerable de prueba (7/7 recall) y analizador dual de linkability en telemetria sintetica.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-host-audit-kit -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="security" href="https://github.com/mateo627/tripwire-ci-baseline" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">tripwire-ci-baseline</span>
+            <span class="repo-badge">Seguridad CI</span>
+          </div>
+          <p class="repo-desc">Workflow reusable de endurecimiento CI que atrapa actions en paths gitignored, secretos en merges, spoofs -dev y test-seams en prod (8/8 ataques).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/tripwire-ci-baseline -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/scanl-ts" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">scanl-ts</span>
+            <span class="repo-badge">Lexer PostgreSQL</span>
+          </div>
+          <p class="repo-desc">Lexer SQL y splitter lineal (/y) fiel al scan.l de PostgreSQL (E&#x27;&#x27;, U&amp;, $tag$, DO fail-closed) con prueba O(N) en 5 MB hostiles (83 tests, 36 mutantes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/scanl-ts -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-held-client-guard" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-held-client-guard</span>
+            <span class="repo-badge">Confiabilidad PG</span>
+          </div>
+          <p class="repo-desc">Protege clientes node-postgres prestados contra crashes por error no manejado + migrador con advisory lock que frena al perder el lock (10k kills, 0 caidas).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-held-client-guard -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-lockstep" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-lockstep</span>
+            <span class="repo-badge">MVCC / Concurrencia</span>
+          </div>
+          <p class="repo-desc">Harness determinista de concurrencia y aislamiento (RC, RR, SERIALIZABLE) sincronizado por barreras de lock sin sleeps (180k corridas, 0 flakes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-lockstep -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/authz-under-lock" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">authz-under-lock</span>
+            <span class="repo-badge">AuthZ TOCTOU</span>
+          </div>
+          <p class="repo-desc">Re-verifica permisos vivos dentro de la transaccion bajo lock; explorador exhaustivo de 3 vias prueba 0 violaciones vs 1,709 fugas naive.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/authz-under-lock -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-grant-lint" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-grant-lint</span>
+            <span class="repo-badge">Linter RLS / SARIF</span>
+          </div>
+          <p class="repo-desc">Linter estatico de migraciones PostgreSQL (RLS, GRANT, security_invoker, search_path) con salida SARIF 2.1.0 (247 tests, 80/80 mutantes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-grant-lint -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="postgres" href="https://github.com/mateo627/pg-history-replay" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pg-history-replay</span>
+            <span class="repo-badge">Replay Migraciones</span>
+          </div>
+          <p class="repo-desc">Reproduce CREATE, ALTER FUNCTION ... SET y DROP en carpetas ordenadas de migraciones con rechazo fail-closed en bloques DO/EXECUTE (88 tests, 72 mutantes).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pg-history-replay -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/mergetree-queue" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">mergetree-queue</span>
+            <span class="repo-badge">Cola Git Read-Only</span>
+          </div>
+          <p class="repo-desc">Planificador read-only git merge-tree en bare repo aislado, atestacion O(changed) y store atomico casref (0 bytes escritos en el repo fuente).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/mergetree-queue -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/oidcache" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">oidcache</span>
+            <span class="repo-badge">Cache Blob-OID</span>
+          </div>
+          <p class="repo-desc">Cache de linting en 2 niveles por git blob OID que escanea commits historicos por git ls-tree sin hacer checkout (650 -&gt; 45 -&gt; 0 llamadas).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/oidcache -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/gitbatch" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gitbatch</span>
+            <span class="repo-badge">Git Plumbing</span>
+          </div>
+          <p class="repo-desc">Pipeline persistente git cat-file --batch + parser SHA-1/SHA-256 en memoria + changelog-turbo con spawns constantes (1 vs 26, 4k casos fuzz).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gitbatch -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/differential-oracle-bench" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">differential-oracle-bench</span>
+            <span class="repo-badge">Oraculo Diferencial</span>
+          </div>
+          <p class="repo-desc">Oraculo diferencial sintetico de 60,000 casos con shrinker de contraejemplos y harness de benchmarks con recibos SHA-256 (4.2x / 3.7x speedup).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/differential-oracle-bench -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/warmslot" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">warmslot</span>
+            <span class="repo-badge">Snapshots de Stack</span>
+          </div>
+          <p class="repo-desc">Snapshots de stacks de test con manifiesto SHA-256 por archivo y leasing paralelo de N slots con recuperacion de PIDs (50 ciclos, 32 workers).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/warmslot -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/seapack" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">seapack</span>
+            <span class="repo-badge">Empaquetador SEA</span>
+          </div>
+          <p class="repo-desc">Empaquetador reproducible single-binary + supervisor multi-proceso con verificacion SHA-256, rechazo de puertos ocupados y apagado sin huerfanos.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/seapack -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/graphile-lifecycle" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">graphile-lifecycle</span>
+            <span class="repo-badge">Ciclo de Workers</span>
+          </div>
+          <p class="repo-desc">Apagado acotado, reaper concurrente exactamente-una-vez con 16 workers, guarda de schema y fuzz de 2,000 casos sin fugas de hosts de DB.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/graphile-lifecycle -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/sqs-safe-redrive" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">sqs-safe-redrive</span>
+            <span class="repo-badge">Redrive Seguro SQS</span>
+          </div>
+          <p class="repo-desc">Redrive seguro de DLQ en SQS con deadlines por llamada, restauracion de visibilidad en dry-run y prueba de 5,000 mensajes bajo fallos.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/sqs-safe-redrive -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="infra" href="https://github.com/mateo627/pdf-proof" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">pdf-proof</span>
+            <span class="repo-badge">Verificador PDF</span>
+          </div>
+          <p class="repo-desc">Verificador de 12 invariantes sobre PDFs + generador Python etiquetado con matriz de mutacion 12-a-12 y hooks para Playwright/veraPDF.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/pdf-proof -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/agent-harness-doctor" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">agent-harness-doctor</span>
+            <span class="repo-badge">Doctor Cross-OS</span>
+          </div>
+          <p class="repo-desc">Instalador multi-agente cross-OS y doctor --json --fix con swap atomico/rollback, bloqueo por inodo y rechazo anti-TOCTOU de symlinks.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/agent-harness-doctor -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/gmail-mcp-safe-bridge" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">gmail-mcp-safe-bridge</span>
+            <span class="repo-badge">Puente MCP OAuth2</span>
+          </div>
+          <p class="repo-desc">Puente Node.js sin dependencias stdio-a-HTTP para Gmail MCP oficial con OAuth2 PKCE y --mode=safe bloqueando 11 tools destructivas.</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/gmail-mcp-safe-bridge -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/claude-model-fallback-hooks" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">claude-model-fallback-hooks</span>
+            <span class="repo-badge">Hooks en Runtime</span>
+          </div>
+          <p class="repo-desc">Hooks sub-segundo por lectura al final de archivo que detectan degradaciones silenciosas de modelo LLM en transcripts de 512+ MB (23/23 E2E).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/claude-model-fallback-hooks -&gt;</span>
+      </a>
+      <a class="repo-card" data-cat="tooling" href="https://github.com/mateo627/node-mem-logger" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="repo-head">
+            <span class="repo-name">node-mem-logger</span>
+            <span class="repo-badge">Windows / OOM</span>
+          </div>
+          <p class="repo-desc">Demonio headless en Windows (13 modos de falla documentados) que atrapo un OOM off-heap de 88.6 GB en Node 24 (11/11 E2E).</p>
+        </div>
+        <span class="repo-link">github.com/mateo627/node-mem-logger -&gt;</span>
       </a>
     </div>
 
@@ -513,6 +977,21 @@
     }
     setLang(chosen, false);
   })();
+  document.querySelectorAll("[data-filter-group]").forEach((group) => {
+    const lang = group.getAttribute("data-filter-group");
+    const grid = document.querySelector(`[data-repo-grid="${lang}"]`);
+    if (!grid) return;
+    group.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.getAttribute("data-filter");
+        group.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        grid.querySelectorAll(".repo-card").forEach((card) => {
+          const match = f === "all" || card.getAttribute("data-cat") === f;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+  });
 </script>
 </body>
 </html>
