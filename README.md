@@ -1,17 +1,17 @@
-# mateo627.github.io
+# Mateo Cafferata Pardina
 
-Static bilingual (EN/ES) portfolio and advisory site for **Mateo Cafferata Pardina**, published at [https://mateo627.github.io](https://mateo627.github.io).
+[Personal website](https://mateo627.github.io/) for my work on mechanistic interpretability, recursive self-improvement and formal verification.
 
-## Contents
+## Research
 
-- [`index.html`](./index.html) - Zero-dependency single-page static site with USA (EN) / Argentina (ES) language switcher, fixed-scope advisory engagements, and links to all 7 open-source clean-room reference repositories.
-- [`Mateo-Cafferata-AI-Consulting-Brief-USA-EN.pdf`](./Mateo-Cafferata-AI-Consulting-Brief-USA-EN.pdf) - 1-page USA advisory brief (English).
-- [`Mateo-Cafferata-Consultoria-IA-Argentina-ES.pdf`](./Mateo-Cafferata-Consultoria-IA-Argentina-ES.pdf) - 1-page Argentina & LATAM advisory brief (Spanish).
-- [`.nojekyll`](./.nojekyll) - Serves raw static assets directly on GitHub Pages without Jekyll processing.
+The [interactive experiment](https://mateo627.github.io/#experiment) replays a recorded scene from [the JEPA gate study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/reports/JEPA-Gate-Study.html). The token starts at position two with a closed gate and a lit lamp. For each of the 15 model initializations, the page uses the first matching scene in the study. Model 1 corresponds to seed 0. The three columns store the original movement score and the mean scores after swapping the gate and lamp activations respectively. A score above 0.5 predicts movement.
 
-## Contact
+[Research notes](https://mateo627.github.io/#research) link to the Lean scorecards and replay instructions. The [project directory](https://mateo627.github.io/#open-source) contains 30 repositories and a technical review.
 
-- Site: [https://mateo627.github.io](https://mateo627.github.io)
-- GitHub: [https://github.com/mateo627](https://github.com/mateo627)
-- LinkedIn: [https://www.linkedin.com/in/mateo-cafferata](https://www.linkedin.com/in/mateo-cafferata)
-- Email: `mateocafferata4@gmail.com`
+## Files and deployment
+
+Open index.html directly to inspect the site. The page uses research.css and research.js without external dependencies. GitHub Pages serves the main branch at the repository root.
+
+- [Research CV](./Mateo-Cafferata-CV-en.pdf)
+- [Advisory brief](./Mateo-Cafferata-AI-Consulting-Brief-USA-EN.pdf)
+- [Contact](https://mateo627.github.io/#contact)
