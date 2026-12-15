@@ -41,6 +41,7 @@ h2{font-size:clamp(35px,3.6vw,50px);margin-bottom:26px}
 h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:14px}
 article,#advisory,footer{display:grid;grid-template-columns:1.65fr 1fr;gap:9%;padding:34px 0;border-top:1px solid var(--rule)}
 article p,#advisory p{font-size:17px}
+#delcon{padding-bottom:58px}
 aside,footer>div+div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:15px}
 aside strong{font-weight:650;color:var(--green)}
 table{border-collapse:collapse;width:min(100%,330px);font-variant-numeric:tabular-nums}

@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mateo Cafferata Pardina | AI research engineer</title>
-<meta name="description" content="Experiments in mechanistic interpretability, recursive self-improvement and Lean 4 theorem proving by independent AI research engineer Mateo Cafferata Pardina.">
-<meta property="og:title" content="Mateo Cafferata Pardina | AI research engineer">
+<title>Mateo Cafferata Pardina | AI Solutions Engineer and independent researcher</title>
+<meta name="description" content="Mateo Cafferata Pardina builds production AI for OpenChair at Delcon USA and studies mechanistic interpretability, recursive self-improvement and Lean 4.">
+<meta property="og:title" content="Mateo Cafferata Pardina | AI Solutions Engineer and independent researcher">
 <meta property="og:description" content="Replay an activation swap in a small JEPA world model and explore the evidence behind a Lean prover’s progress.">
 <meta property="og:url" content="https://mateo627.github.io/"><link rel="canonical" href="https://mateo627.github.io/">
 <link rel="stylesheet" href="research.css"><script src="research.js" defer></script></head>
@@ -16,7 +16,7 @@
 <div class="hero">
 <div class="intro">
 <h1>Which signals guide a model’s decisions?</h1>
-<p>I’m Mateo, an independent AI research engineer. I change one internal signal at a time to see what a model actually uses. I also train Lean 4 provers to learn from their own verified solutions.</p>
+<p>I’m Mateo, an AI Solutions Engineer at Delcon USA. I build production AI for OpenChair, which helps blood banks recruit and engage donors. In my independent research, I change one signal at a time to see what a model uses.</p>
 <div class="links"><a class="primary" href="Mateo-Cafferata-CV-en.pdf">View CV (PDF)</a><a href="https://github.com/mateo627/ai-research-pretraining-datasets">Research code</a></div>
 </div>
 <section id="experiment" aria-labelledby="question">
@@ -38,6 +38,10 @@
 <p class="note">Replay of recorded JEPA outputs. Each swap score averages 40 examples from one scene. A score above 0.5 predicts movement.</p>
 </section>
 </div>
+<article id="delcon"><div><h2>Production AI at OpenChair</h2>
+<p>I work with a small product and engineering team to integrate AI into donor recruitment and engagement. In regulated blood banking, we need to trace decisions, preserve data integrity and keep the platform available. I build and maintain model integrations that meet those requirements as we validate and release changes.</p></div>
+<aside><strong>AI Solutions Engineer, Delcon USA</strong><span>Remote contract, July 2026 – present</span><span>I work from Córdoba, Argentina.</span></aside></article>
+
 <section class="work" id="research">
 <h2>Research notes</h2>
 <article><div><h3>What the model reads and what it uses</h3><p>I could read both signals from all 15 small JEPA models. Across 9,600 swaps per signal, changing the gate flipped every decision. Changing the lamp flipped none. Equal-sized random perturbations flipped 21.5% on average. These trials reuse states in a synthetic setting.</p></div>
@@ -50,6 +54,8 @@
 <article><div><h3>When is it better to stop early?</h3><p>In 384 paired synthetic cases, a recurrent model chose the shorter proof 144 times at the last step and 384 times with early stopping. A fixed rule also reached 384. Lean checked 3,744 generated proof scripts across the study.</p></div><aside><strong>Formal verification with Lean 4</strong><a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/records/RJ03BC-REPORT.md">Compare the controls</a><a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur_jepa/rj03bc/README.md">Reproduce the study</a></aside></article>
 
 </section>
+
+<article><div><h3>Which kinds of work are most exposed to AI?</h3><p>In a paper on employability, I compared economies that rely heavily on cognitive work with those where more jobs require physical work or a mix of both. I examined how that mix shapes exposure to advanced AI.</p></div><aside><strong>Paper presented at UCEMA</strong><span>April 2026</span></aside></article>
 
 <section id="open-source"><div id="open-source-es"></div><h2>Open-source projects</h2>
 <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All <small>31</small></button><button type="button" data-filter="research" aria-pressed="false">Research <small>5</small></button><button type="button" data-filter="security" aria-pressed="false">Security <small>7</small></button><button type="button" data-filter="postgres" aria-pressed="false">Databases <small>6</small></button><button type="button" data-filter="infra" aria-pressed="false">Infrastructure <small>9</small></button><button type="button" data-filter="tooling" aria-pressed="false">Tools <small>4</small></button></div>

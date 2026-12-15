@@ -1,6 +1,6 @@
 # Mateo Cafferata Pardina
 
-[Personal website](https://mateo627.github.io/) for my work on mechanistic interpretability, recursive self-improvement and formal verification.
+[Personal website](https://mateo627.github.io/) for my work as an AI Solutions Engineer at Delcon USA and my independent research on mechanistic interpretability, recursive self-improvement and formal verification.
 
 ## Research
 
