@@ -39,16 +39,15 @@ select{margin-left:5px;padding:4px 6px;background:#fff;border:1px solid #b1c3ea}
 #experiment .note{font-size:13px;line-height:1.4}
 h2{font-size:clamp(35px,3.6vw,50px);margin-bottom:26px}
 h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:14px}
-article,#advisory,footer{display:grid;grid-template-columns:1.65fr 1fr;gap:9%;padding:34px 0;border-top:1px solid var(--rule)}
-article p,#advisory p{font-size:17px}
-#delcon{padding-bottom:58px}
+article,footer{display:grid;grid-template-columns:1.65fr 1fr;gap:9%;padding:34px 0;border-top:1px solid var(--rule)}
+article p{font-size:17px}
+#experience{padding-bottom:36px}
 aside,footer>div+div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:15px}
 aside strong{font-weight:650;color:var(--green)}
 table{border-collapse:collapse;width:min(100%,330px);font-variant-numeric:tabular-nums}
 td,th{padding:3px 0;border-bottom:1px solid var(--rule);text-align:right}th:first-child,caption{text-align:left}caption{font-size:14px;color:var(--muted);margin-bottom:4px}th{font-weight:600}
 .refs{margin-top:16px}
 #open-source{padding:65px 0 75px;position:relative}
-#open-source-es{position:absolute;top:0}
 .filters{gap:6px;flex-wrap:wrap}
 .filters button{font-weight:550;font-size:15px;padding:6px 10px}
 .filters small{margin-left:4px;font-size:.82em}
@@ -58,28 +57,21 @@ td,th{padding:3px 0;border-bottom:1px solid var(--rule);text-align:right}th:firs
 .projects strong{font-size:18px;font-weight:600;letter-spacing:-.24px;display:block}
 .projects span{color:var(--muted);display:block;margin-top:4px;font-size:15px}
 #more{font-size:15px;padding:9px 15px;background:white;border:1px solid var(--blue);color:var(--blue)}
-#advisory{grid-template-columns:1fr 1fr;padding:60px 0 80px}
-details+details{border-top:1px solid var(--rule)}
-summary{display:flex;justify-content:space-between;gap:15px;padding:14px 0;font-weight:600;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:22px;line-height:1;color:var(--blue)}
-details[open] summary:after{content:"−"}
-#advisory details p{font-size:15px;margin-bottom:18px}
 footer{padding:45px 0 60px}footer h2{font-size:31px;margin-bottom:10px}footer .refs{margin-top:0}
 @media(max-width:960px){
 header{gap:16px;flex-wrap:wrap;padding:20px 0}nav{order:3;width:100%}
 .hero{gap:32px;padding:34px 0 64px}.intro p{font-size:17px}
 #experiment{padding:20px}.inputs button{font-size:13px}
-article,footer,#advisory{gap:5%}
+article,footer{gap:5%}
 }
 @media(max-width:800px){
 body{width:min(90%,610px)}
-.hero,article,#advisory,footer,.projects{grid-template-columns:minmax(0,1fr);row-gap:23px}
+.hero,article,footer,.projects{grid-template-columns:minmax(0,1fr);row-gap:23px}
 .hero{padding:26px 0 52px;gap:38px}
 h1{font-size:clamp(40px,9vw,60px)}
 .intro p{margin:19px 0 22px}
 .projects{row-gap:0}
-#open-source,#advisory{padding:42px 0}
+#open-source{padding:42px 0}
 article{padding:26px 0}aside{gap:6px}
 #experiment{padding:22px}.inputs button{font-size:14px}
 nav{gap:12px 20px;flex-wrap:wrap;font-size:14px}
