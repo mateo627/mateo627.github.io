@@ -1,17 +1,26 @@
 # Mateo Cafferata Pardina
 
-[Personal website](https://mateocaff.com/) covering my engineering experience, independent AI verification work, and 30 public open-source code repositories.
+[Personal website](https://mateocaff.com/) covering my engineering experience, independent AI verification work, and 30 public open-source projects.
 
 ## Highlights
 
-- The [interactive experiment](https://mateocaff.com/#experiment) replays recorded outputs from [the 15-model RECUR gate study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/reports/RECUR-Gate-Study.html). The token starts at position 2 with a closed gate and a lit lamp. For each of 15 initializations, the page stores the original score and mean scores after swapping the gate and lamp activations. A score above 0.5 predicts movement.
+- The [interactive experiment](https://mateocaff.com/#experiment) replays recorded outputs from [the 15-model RECUR gate study](https://mateocaff.com/notes/gate.html). The token starts at position 2 with a closed gate and a lit lamp. For each of 15 initializations, the page stores the original score and mean scores after swapping the gate and lamp activations. A score above 0.5 predicts movement.
 - [Experience](https://mateocaff.com/#experience) summarizes past work at Delcon USA (remote contract, July 6 to December 2, 2026), Eguia Marcas y Patentes (January to June 2026), Goodies S.A. (July to December 2024), and Centro de Iniciativa Urbana (March to June 2024).
 - [Research notes](https://mateocaff.com/#research) link to Lean 4 B200 scorecards, verifier audit reports, the [UCEMA April 2026 conference talk](https://ucema.edu.ar/evento/desplazamiento-laboral-por-agi), and replay instructions.
-- [Open-source repositories](https://mateocaff.com/#open-source) lists 30 public code repositories across evaluation, security, PostgreSQL, infrastructure, and tooling.
+- [Open-source repositories](https://mateocaff.com/#open-source) includes 30 public code repositories across evaluation, security, PostgreSQL, infrastructure, and tooling.
+
+## Interactive reports
+
+- [Gate and lamp](./notes/gate.html) compares two internal interventions across 15 runs.
+- [Proof choices](./notes/predictor.html) separates variable names from logical structure.
+- [Loop limits](./notes/loops.html) compares readout rules over 32 steps.
+- [Compute](./notes/compute.html) shows which assumptions drive the training and inference cost estimates.
+
+Each report includes its observations, calculations, fonts and font licenses. Open it offline in a browser. Select **Link to these settings** for a public URL containing only the selected experimental controls. No server receives the fragment.
 
 ## Files and deployment
 
-Open `index.html` directly to inspect the site. The page uses `research.css` and `research.js` with zero external runtime dependencies. GitHub Pages serves the `main` branch from the repository root.
+Open `index.html` directly to inspect the site. The page uses local styles, scripts, fonts and rendered illustrations. The experiment switches between predicted positions using the original 15 recorded score triples. The reports in [notes](./notes/) work offline. The font licenses are in [fonts](./fonts/). GitHub Pages serves the `main` branch from the repository root.
 
 - [CV (PDF)](./Mateo-Cafferata-CV-en.pdf)
 - [Contact](https://mateocaff.com/#contact)
