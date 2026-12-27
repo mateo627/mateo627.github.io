@@ -4,6 +4,8 @@
 
 ## Highlights
 
+- [Why did four loops solve fewer problems?](https://mateocaff.com/notes/four-loops.html) shows all six losses and both gains. A shared proof shows how an extra sample at two loops became a first-try win at four.
+
 - [Checkout timeout](https://mateocaff.com/notes/checkout.html) replays a controlled payment fault from the [recovery benchmark](https://github.com/mateo627/agent-failure-recovery-bench). With duplicate protection enabled, both compared policies recovered in 120/120 simulations. With it disabled, checkpoint retries recovered in 31 and verification in 120.
 - [Binary search challenge](https://mateocaff.com/notes/weak-test.html) compares the ability of different tests to expose three defects from the [coding agent benchmark](https://github.com/mateo627/coding-agent-reliability-bench).
 - [Nine Lean runs](https://mateocaff.com/notes/results.html) contains the same scores as the [versioned evaluation bundle](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0).
