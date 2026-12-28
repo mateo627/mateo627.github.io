@@ -24,6 +24,62 @@
     for (const button of modes) button.setAttribute('aria-pressed', String(Number(button.dataset.mode) === mode));
   }
 
+  const share = one('#share-view');
+  const local = location.protocol === 'file:';
+  let copiedTimer;
+  function address() {
+    const params = new URLSearchParams({projects: category});
+    const term = search.value.trim();
+    if (term) params.set('q', term);
+    if (expanded) params.set('show', 'all');
+    return '#' + params.toString();
+  }
+
+  function restoreView() {
+    const hash = location.hash;
+    if (hash && hash !== '#open-source' && !hash.startsWith('#projects=')) return;
+    const params = new URLSearchParams(hash.slice(1));
+    const from = params.get('projects');
+    category = filters.some(b => b.dataset.filter === from) ? from : 'all';
+    search.value = (params.get('q') || '').slice(0, search.maxLength);
+    expanded = category === 'all' && !search.value.trim() && params.get('show') === 'all';
+    updateProjects();
+    if (hash.startsWith('#projects=')) one('#open-source').scrollIntoView({behavior: 'instant'});
+  }
+
+  // Only explicit sharing includes a typed search. Fragments stay in the browser.
+  function rememberCategory(push) {
+    const hash = category === 'all' ? '#open-source' : '#projects=' + category;
+    if (location.hash === hash) return;
+    try {
+      if (push) history.pushState(null, '', hash);
+      else if (location.hash.startsWith('#projects=')) history.replaceState(null, '', hash);
+    } catch { /* Local preview environments can disable history. */ }
+  }
+
+  share.addEventListener('click', async () => {
+    const view = address();
+    if (local) {
+      location.hash = view;
+      return;
+    }
+    const link = new URL(location.pathname + view, location.origin).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      if (address() !== view) return;
+      share.textContent = 'Link copied';
+      one('#share-status').textContent = 'Project view link copied.';
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => { share.textContent = 'Copy view link'; }, 2500);
+    } catch {
+      if (address() !== view) return;
+      one('#project-address').hidden = false;
+      one('#view-url').value = link;
+      one('#view-url').focus();
+      one('#view-url').select();
+    }
+  });
+
   function updateProjects() {
     const terms = normalized(search.value.trim()).split(/\s+/).filter(Boolean);
     const filtered = Boolean(terms.length) || category !== 'all';
@@ -34,7 +90,15 @@
       if (match) matched++;
       item.hidden = !match || (!filtered && !expanded && index >= maxRows);
     });
-    one('#found').textContent = matched + (matched === 1 ? ' matching project' : ' matching projects');
+    clearTimeout(copiedTimer);
+    one('.results-row').hidden = false;
+    share.textContent = local ? 'Link to this view' : 'Copy view link';
+    share.hidden = matched === 0;
+    one('#project-address').hidden = true;
+    one('#share-status').textContent = '';
+    one('#clear').hidden = !filtered;
+    const shown = filtered || expanded ? matched : Math.min(maxRows, matched);
+    one('#found').textContent = 'Showing ' + shown + ' of ' + projects.length + ' projects';
     one('#empty').hidden = matched !== 0;
     more.hidden = filtered || projects.length <= maxRows;
     more.setAttribute('aria-expanded', String(expanded));
@@ -58,18 +122,21 @@
   filters.forEach(button => button.addEventListener('click', () => {
     category = button.dataset.filter;
     expanded = false;
+    rememberCategory(true);
     updateProjects();
   }));
-  search.addEventListener('input', () => { expanded = false; updateProjects(); });
+  search.addEventListener('input', () => { expanded = false; rememberCategory(false); updateProjects(); });
   one('#clear').addEventListener('click', () => {
     search.value = '';
     category = 'all';
     expanded = false;
+    rememberCategory(true);
     updateProjects();
     search.focus();
   });
   more.addEventListener('click', () => {
     expanded = !expanded;
+    rememberCategory(false);
     updateProjects();
     if (expanded) projects[maxRows].querySelector('a').focus();
     else { filters[0].focus({preventScroll: true}); one('#open-source').scrollIntoView(); }
@@ -78,4 +145,6 @@
   keyNavigation(filters);
   replay();
   updateProjects();
+  window.addEventListener('hashchange', restoreView);
+  if (location.hash.startsWith('#projects=')) restoreView();
 })();
