@@ -4,7 +4,7 @@
 
 ## Highlights
 
-- [Would you switch for 19 more correct answers?](./notes/ei3.html) lets you compare six changes to a frozen model across 54 tracks. Choose a split and track, then select **Link to this view** to share it. The [paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/TRACKS.md) and [study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/README.md) are on GitHub.
+- [Would you switch for 19 more correct answers?](./notes/ei3.html) lets you compare six changes to a frozen model across 54 tracks. Choose a split and track, then select **Link to this view** to share it. The [paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/TRACKS.md) and [study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/README.md) are on GitHub.
 
 - [Did the model improve?](./notes/sampler.html) compares two saved runs of the same frozen Lean prover. Inspect all nine problems either run solved, switch to first attempts and download the underlying comparison.
 - [Two page views, one increment](https://mateocaff.com/notes/counter.html) replays a lost update from [pg-lockstep](https://github.com/mateo627/pg-lockstep). Compare where each session waits and [run the SQL in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
