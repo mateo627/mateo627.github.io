@@ -1,8 +1,10 @@
 # Mateo Cafferata Pardina
 
-[Personal website](https://mateocaff.com/) covering my engineering experience, independent AI verification work, and 30 public open-source projects.
+[Personal website](https://mateocaff.com/) covering my engineering experience, independent AI verification work, and 32 public open-source projects.
 
 ## Highlights
+
+- [Would you switch for 19 more correct answers?](./notes/ei3.html) lets you compare six changes to a frozen model across 54 tracks. Choose a split and track, then select **Link to this view** to share it. The [paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/TRACKS.md) and [study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/README.md) are on GitHub.
 
 - [Did the model improve?](./notes/sampler.html) compares two saved runs of the same frozen Lean prover. Inspect all nine problems either run solved, switch to first attempts and download the underlying comparison.
 - [Two page views, one increment](https://mateocaff.com/notes/counter.html) replays a lost update from [pg-lockstep](https://github.com/mateo627/pg-lockstep). Compare where each session waits and [run the SQL in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
@@ -13,7 +15,7 @@
 - The [interactive experiment](https://mateocaff.com/#experiment) replays recorded outputs from [the 15-model RECUR gate study](https://mateocaff.com/notes/gate.html). The token starts at position 2 with a closed gate and a lit lamp. For each of 15 initializations, the page stores the original score and mean scores after swapping the gate and lamp activations. A score above 0.5 predicts movement.
 - [Experience](https://mateocaff.com/#experience) summarizes past work at Delcon USA (remote contract, July 6 to December 2, 2026), Eguia Marcas y Patentes (January to June 2026), Goodies S.A. (July to December 2024), and Centro de Iniciativa Urbana (March to June 2024).
 - [Research notes](https://mateocaff.com/#research) link to Lean 4 B200 scorecards, verifier audit reports, the [UCEMA April 2026 conference talk](https://ucema.edu.ar/evento/desplazamiento-laboral-por-agi), and replay instructions.
-- [Open-source repositories](https://mateocaff.com/#open-source) includes 30 public code repositories across evaluation, security, PostgreSQL, infrastructure, and tooling.
+- [Open-source repositories](https://mateocaff.com/#open-source) includes 32 public code repositories across evaluation, security, PostgreSQL, infrastructure, and tooling.
 
 ## Project views
 
@@ -36,5 +38,5 @@ Each report includes its observations, calculations, fonts and font licenses. Op
 
 Open `index.html` directly to inspect the site. The page uses local styles, scripts, fonts and rendered illustrations. The experiment switches between predicted positions using the original 15 recorded score triples. The reports in [notes](./notes/) work offline. The font licenses are in [fonts](./fonts/). GitHub Pages serves the `main` branch from the repository root.
 
-- [CV (PDF)](./Mateo-Cafferata-CV-en.pdf)
+- [RESUME (PDF)](./Mateo-Cafferata-CV-en.pdf)
 - [Contact](https://mateocaff.com/#contact)
