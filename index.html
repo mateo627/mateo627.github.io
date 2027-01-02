@@ -3,11 +3,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mateo Cafferata Pardina | AI Systems, Verification and Reliability Engineer</title>
 <link rel="canonical" href="https://mateocaff.com/">
-<meta name="description" content="Try a model intervention, inspect Lean proof records and test how an agent handles an ambiguous payment.">
+<meta name="description" content="Explore recursive self-improvement (RSI) evals, swap a model signal, inspect Lean proofs and test payment recovery.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mateo Cafferata Pardina">
 <meta property="og:title" content="Mateo Cafferata Pardina | AI systems and backend engineering">
-<meta property="og:description" content="Try a model intervention, inspect Lean proof records and test how an agent handles an ambiguous payment.">
+<meta property="og:description" content="Explore recursive self-improvement (RSI) evals, swap a model signal, inspect Lean proofs and test payment recovery.">
 <meta property="og:url" content="https://mateocaff.com/">
 <meta property="og:image" content="https://mateocaff.com/previews/index.png">
 <meta property="og:image:type" content="image/png">
@@ -16,26 +16,26 @@
 <meta property="og:image:alt" content="A five-tile experiment with a blue ball, a lit lamp and a closed gate.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mateo Cafferata Pardina | AI systems and backend engineering">
-<meta name="twitter:description" content="Try a model intervention, inspect Lean proof records and test how an agent handles an ambiguous payment.">
+<meta name="twitter:description" content="Explore recursive self-improvement (RSI) evals, swap a model signal, inspect Lean proofs and test payment recovery.">
 <meta name="twitter:image" content="https://mateocaff.com/previews/index.png">
 <meta name="twitter:image:alt" content="A five-tile experiment with a blue ball, a lit lamp and a closed gate.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bench-start.webp" as="image">
-<link rel="stylesheet" href="research.css">
-<script src="research.js" defer></script></head>
+<link rel="stylesheet" href="research.css?v=rsi1">
+<script src="research.js?v=rsi1" defer></script></head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast wrap">
 <a href="#top" class="signature"><img src="mark.svg" alt="" width="42" height="42"><span>Mateo Cafferata Pardina</span></a>
-<nav aria-label="Main"><a href="#practice">Demos</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#open-source">Projects</a></nav>
+<nav aria-label="Main"><a href="#rsi">RSI evals</a><a href="#practice">Demos</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#open-source">Projects</a></nav>
 <a class="contact-link" href="https://github.com/mateo627"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21.5v-3.7c0-1 .3-1.6.7-2-3.4-.3-6.7-1.6-6.7-7a5.5 5.5 0 0 1 1.5-3.6 5 5 0 0 1 .1-3.5c1.8 0 3.3.9 4.1 1.5a14 14 0 0 1 6.6 0c.8-.6 2.3-1.5 4.1-1.5a5 5 0 0 1 .1 3.5A5.5 5.5 0 0 1 21 8.8c0 5.4-3.3 6.7-6.7 7 .4.4.7 1.1.7 2v3.7M9 19c-5 1.5-4.4-2.7-6.5-3.2"/></svg>GitHub</a>
 </header>
 <main id="content">
 <section class="who wrap" aria-labelledby="me">
 <div><h1 id="me">I’m Mateo. I build AI systems and test where they fail.</h1>
-<p>I trained a Lean prover on one B200. <a class="audit" href="notes/sampler.html">Compare two runs</a> or <a class="audit" href="notes/ei3.html">explore 2,665 changed answers</a>.</p>
+<p>I trained EI3, a 1.5B-parameter Lean prover, on one B200. <a class="audit" href="notes/sampler.html">Compare two runs</a> or <a class="audit" href="notes/ei3.html">explore 2,665 changed answers</a>.</p>
 <p class="availability">Available for US roles from January 19, 2027. No sponsorship required.</p></div>
 <div class="reach"><a class="primary" href="Mateo-Cafferata-CV-en.pdf"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>RESUME <span>(PDF)</span></a>
 <a class="email" href="mailto:mateocafferata4@gmail.com"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a></div>
@@ -62,6 +62,36 @@
 </div>
 </section>
 </div>
+<section class="wrap rsi" id="rsi" aria-labelledby="rsi-title">
+<div class="rsi-text">
+<h2 id="rsi-title">RSI evaluations</h2>
+<p>Can a model improve by reviewing its own work? In my tests of recursive self-improvement (RSI), I asked EI3 to reconsider its answers to 12,428 questions. <strong>Keeping its first answers gave 128 more correct results.</strong></p>
+<p>I also tested whether EI3 could use a verified example to generate a better one or use past scores to pick a better rule. I kept the model’s weights frozen. Neither test showed a clear benefit.</p>
+</div>
+<figure class="rsi-plot">
+<figcaption>What changed on review?</figcaption>
+<div class="rsi-switch" role="group" aria-label="Compare self-review with" hidden>
+<span>Compare with</span>
+<button type="button" data-baseline="direct" aria-pressed="true">One pass</button>
+<button type="button" data-baseline="blind" aria-pressed="false">Blind review</button>
+</div>
+<div class="rsi-measure" aria-live="polite" aria-atomic="true">
+<div class="rsi-gain"><strong>340</strong> errors corrected
+<svg aria-hidden="true" viewBox="0 0 250 200"><defs><pattern id="rsi-gains" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="1.5" fill="currentColor"/></pattern></defs><path fill="url(#rsi-gains)"/></svg>
+</div>
+<div class="rsi-loss"><strong>468</strong> correct answers lost
+<svg aria-hidden="true" viewBox="0 0 250 200"><defs><pattern id="rsi-losses" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="8" rx="1.5" fill="currentColor"/></pattern></defs><path fill="url(#rsi-losses)"/></svg>
+</div>
+<p class="rsi-result">EI3 got 7,125 right after review, down from 7,253 on its first pass.</p>
+</div>
+<p class="rsi-key" hidden>Each square represents one correction or one lost answer.</p>
+</figure>
+<div class="sources">
+<a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/RSI.md">Read the three RSI evaluations</a>
+<a id="rsi-tracks" href="notes/ei3.html#pair=direct%3Arevision&amp;split=all&amp;track=boolq_1000">Explore all 54 tracks</a>
+<a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/RECUR_RSI_FEEDBACK.md#what-the-two-updates-measured">Compare training updates</a>
+</div>
+</section>
 <section id="practice" class="practice" aria-labelledby="practitle">
 <div class="wrap"><div class="practice-intro"><h2 id="practitle">What happens next?</h2><p>Step through a database race, a payment timeout or a binary search. Each demo uses a simulation.</p></div>
 <div class="tasks">
@@ -75,7 +105,7 @@
 <h3>Would you switch for 19 more correct answers?</h3>
 <p>I tried 1,891 ways to score EI3’s answers on 2,067 development questions. On 12,428 evaluation questions, the winner corrected 840 mistakes and introduced 821. I kept the simpler rule. It took fewer calls to the model, and the new rule fell behind on one of the two splits.</p>
 <p>In <a href="notes/ei3.html#pair=prior%3Aselected&amp;split=all&amp;track=mmlu_college_physics">college physics</a>, both rules got 28 of 68 right. See how 20 answers changed without moving the score.</p>
-<div class="sources"><a href="notes/ei3.html">Explore all 54 tracks</a><a href="notes/ei3.html#pair=prior%3Aselected&amp;split=all&amp;track=mmlu_professional_psychology">See a reversal</a><a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/README.md">Read the method</a></div>
+<div class="sources"><a href="notes/ei3.html">Explore all 54 tracks</a><a href="notes/ei3.html#pair=prior%3Aselected&amp;split=all&amp;track=mmlu_professional_psychology">See a reversal</a><a href="https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/README.md">Read the method</a><a href="#rsi">Compare RSI evals</a></div>
 </div>
 <figure class="changes">
 <figcaption>Change in correct answers by track</figcaption>
@@ -101,7 +131,7 @@
 <button id="share-view" type="button">Copy view link</button></div></div>
 <p id="share-status" role="status" class="sr"></p>
 <div id="project-address" hidden><label for="view-url">Copy this link to reopen the same projects</label><input type="url" id="view-url" readonly></div>
-<ul class="projects"><li data-cat="research"><a href="https://github.com/mateo627/ai-research-pretraining-datasets"><strong>ai-research-pretraining-datasets</strong><span>Compare Lean 4 proofs, inspect EI3 scoring across 54 tracks and test which signals 15 small RECUR models use.</span><svg width="20" height="20" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"></path></svg></a></li>
+<ul class="projects"><li data-cat="research"><a href="https://github.com/mateo627/ai-research-pretraining-datasets"><strong>ai-research-pretraining-datasets</strong><span>Explore RSI evals, compare Lean 4 proofs, inspect EI3 scoring across 54 tracks and test which signals 15 small RECUR models use.</span><svg width="20" height="20" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"></path></svg></a></li>
 <li data-cat="tooling"><a href="https://github.com/mateo627/acme-invoice-review"><strong>acme-invoice-review</strong><span>Review duplicate invoices against inventory and issue a single mock receipt. The full workflow runs offline.</span><svg width="20" height="20" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"></path></svg></a></li>
 <li data-cat="tooling"><a href="https://github.com/mateo627/OLED-Engine"><strong>OLED-Engine</strong><span>Dim idle areas on Windows across multiple monitors, with separate rules for each display.</span><svg width="20" height="20" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"></path></svg></a></li>
 <li data-cat="research"><a href="https://github.com/mateo627/coding-agent-reliability-bench"><strong>coding-agent-reliability-bench</strong><span>Compares pass rates (102/180 tie) against mutation-checked verification (16 vs 57) across simulated coding policies.</span><svg width="20" height="20" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"></path></svg></a></li>

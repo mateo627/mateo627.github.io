@@ -4,6 +4,8 @@
 
 ## Highlights
 
+- [Recursive self-improvement (RSI) evals](https://mateocaff.com/#rsi) lets you compare EI3’s self-review with answering once or reviewing blind. Switch the baseline to count corrections and losses. The [research note](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/RSI.md) also covers recursive examples and scoring-rule selection.
+
 - [Would you switch for 19 more correct answers?](./notes/ei3.html) lets you compare six changes to a frozen model across 54 tracks. Choose a split and track, then select **Link to this view** to share it. The [paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/TRACKS.md) and [study](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/README.md) are on GitHub.
 
 - [Did the model improve?](./notes/sampler.html) compares two saved runs of the same frozen Lean prover. Inspect all nine problems either run solved, switch to first attempts and download the underlying comparison.

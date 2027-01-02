@@ -143,6 +143,34 @@
   });
   keyNavigation(modes);
   keyNavigation(filters);
+  const baselines = all('[data-baseline]');
+  if (baselines.length) {
+    // Each filled row holds 25 questions. Keep the same scale for both baselines.
+    function drawCount(selector, count) {
+      const rows = Math.floor(count / 25) * 10;
+      const rest = count % 25 * 10;
+      const column = one(selector);
+      column.querySelector('strong').textContent = count;
+      column.querySelector('path').setAttribute('d', `M0 0H250V${rows}H${rest}v10H0Z`);
+    }
+    function compareReview(baseline) {
+      const blind = baseline === 'blind';
+      for (const button of baselines) {
+        button.setAttribute('aria-pressed', String(button.dataset.baseline === baseline));
+      }
+      drawCount('.rsi-gain', blind ? 442 : 340);
+      drawCount('.rsi-loss', blind ? 408 : 468);
+      one('.rsi-result').textContent = blind
+        ? 'EI3 got 7,125 right with its first answer visible and 7,091 with it hidden. The gain of 34 was inconclusive.'
+        : 'EI3 got 7,125 right after review, down from 7,253 on its first pass.';
+      one('#rsi-tracks').hash = 'pair=' + baseline + '%3Arevision&split=all&track=boolq_1000';
+    }
+    keyNavigation(baselines);
+    baselines.forEach(button => button.addEventListener('click', () => compareReview(button.dataset.baseline)));
+    compareReview('direct');
+    one('.rsi-switch').hidden = false;
+    one('.rsi-key').hidden = false;
+  }
   replay();
   updateProjects();
   window.addEventListener('hashchange', restoreView);
